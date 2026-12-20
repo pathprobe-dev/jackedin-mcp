@@ -6,23 +6,23 @@ JackedIN is a closed-source, local desktop and CLI terminal with a built-in stdi
 
 Direct download links (all verified HTTP 200):
 
-- **Windows 10/11 x64 (installer):** https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/JackedIN_1.4.3_x64-setup.exe
-- **Windows 10/11 x64 (portable zip):** https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin_1.4.3_windows_x64.zip
-- **Ubuntu / Debian / Linux Mint x86_64 (.deb):** https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin_1.4.3_amd64.deb
-- **Linux x86_64 portable (.tar.gz):** https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin-1.4.3-linux-x86_64.tar.gz
-- **Linux x86_64 (.rpm):** https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin-1.4.3-1.x86_64.rpm
-- **Raspberry Pi OS 64-bit / Linux arm64 (.deb):** https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin_1.4.3_arm64.deb
-- **Raspberry Pi OS 64-bit / Linux arm64 portable (.tar.gz):** https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin-1.4.3-linux-arm64.tar.gz
-- **Linux aarch64 (.rpm):** https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin-1.4.3-1.aarch64.rpm
-- **Checksums (`SHA256SUMS`):** https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/SHA256SUMS
+- **Windows 10/11 x64 (installer):** https://downloads.getpathprobe.com/jackedin/v1.4.3/JackedIN_1.4.3_x64-setup.exe
+- **Windows 10/11 x64 (portable zip):** https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin_1.4.3_windows_x64.zip
+- **Ubuntu / Debian / Linux Mint x86_64 (.deb):** https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin_1.4.3_amd64.deb
+- **Linux x86_64 portable (.tar.gz):** https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin-1.4.3-linux-x86_64.tar.gz
+- **Linux x86_64 (.rpm):** https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin-1.4.3-1.x86_64.rpm
+- **Raspberry Pi OS 64-bit / Linux arm64 (.deb):** https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin_1.4.3_arm64.deb
+- **Raspberry Pi OS 64-bit / Linux arm64 portable (.tar.gz):** https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin-1.4.3-linux-arm64.tar.gz
+- **Linux aarch64 (.rpm):** https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin-1.4.3-1.aarch64.rpm
+- **Checksums (`SHA256SUMS`):** https://downloads.getpathprobe.com/jackedin/v1.4.3/SHA256SUMS
 
 No macOS build is available yet.
 
 ### Linux download & verify example (x86_64 portable)
 
 ```bash
-curl -fLO https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin-1.4.3-linux-x86_64.tar.gz
-curl -fLO https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/SHA256SUMS
+curl -fLO https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin-1.4.3-linux-x86_64.tar.gz
+curl -fLO https://downloads.getpathprobe.com/jackedin/v1.4.3/SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS
 tar -xzf jackedin-1.4.3-linux-x86_64.tar.gz
 ```
@@ -30,8 +30,8 @@ tar -xzf jackedin-1.4.3-linux-x86_64.tar.gz
 ### Windows PowerShell download & verify example (x64 portable)
 
 ```powershell
-Invoke-WebRequest -Uri https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin_1.4.3_windows_x64.zip -OutFile jackedin_1.4.3_windows_x64.zip
-Invoke-WebRequest -Uri https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/SHA256SUMS -OutFile SHA256SUMS
+Invoke-WebRequest -Uri https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin_1.4.3_windows_x64.zip -OutFile jackedin_1.4.3_windows_x64.zip
+Invoke-WebRequest -Uri https://downloads.getpathprobe.com/jackedin/v1.4.3/SHA256SUMS -OutFile SHA256SUMS
 Get-FileHash .\jackedin_1.4.3_windows_x64.zip -Algorithm SHA256
 # Compare with the matching line in SHA256SUMS:
 # 980c27a3e76ac7174cebfd3bd0854ba4ed77d718786dc8e91b0cced148bcd818  jackedin_1.4.3_windows_x64.zip

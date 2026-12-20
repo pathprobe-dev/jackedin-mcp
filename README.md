@@ -36,15 +36,15 @@ Verify every download against `SHA256SUMS`. See [llms-install.md](llms-install.m
 
 | Platform | Direct download |
 |---|---|
-| Windows 10/11 x64 (installer) | https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/JackedIN_1.4.3_x64-setup.exe |
-| Windows 10/11 x64 (portable zip) | https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin_1.4.3_windows_x64.zip |
-| Ubuntu / Debian / Linux Mint (x86_64 .deb) | https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin_1.4.3_amd64.deb |
-| Linux x86_64 (portable .tar.gz) | https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin-1.4.3-linux-x86_64.tar.gz |
-| Linux x86_64 (.rpm) | https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin-1.4.3-1.x86_64.rpm |
-| Raspberry Pi OS 64-bit / Linux arm64 (.deb) | https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin_1.4.3_arm64.deb |
-| Raspberry Pi OS 64-bit / Linux arm64 (portable .tar.gz) | https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin-1.4.3-linux-arm64.tar.gz |
-| Linux aarch64 (.rpm) | https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/jackedin-1.4.3-1.aarch64.rpm |
-| Checksums (`SHA256SUMS`) | https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.3/SHA256SUMS |
+| Windows 10/11 x64 (installer) | https://downloads.getpathprobe.com/jackedin/v1.4.3/JackedIN_1.4.3_x64-setup.exe |
+| Windows 10/11 x64 (portable zip) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin_1.4.3_windows_x64.zip |
+| Ubuntu / Debian / Linux Mint (x86_64 .deb) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin_1.4.3_amd64.deb |
+| Linux x86_64 (portable .tar.gz) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin-1.4.3-linux-x86_64.tar.gz |
+| Linux x86_64 (.rpm) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin-1.4.3-1.x86_64.rpm |
+| Raspberry Pi OS 64-bit / Linux arm64 (.deb) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin_1.4.3_arm64.deb |
+| Raspberry Pi OS 64-bit / Linux arm64 (portable .tar.gz) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin-1.4.3-linux-arm64.tar.gz |
+| Linux aarch64 (.rpm) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin-1.4.3-1.aarch64.rpm |
+| Checksums (`SHA256SUMS`) | https://downloads.getpathprobe.com/jackedin/v1.4.3/SHA256SUMS |
 
 ## Quickstart
 
