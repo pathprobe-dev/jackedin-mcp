@@ -2,7 +2,7 @@
   "servers": {
     "jackedin": {
       "type": "stdio",
-      "command": "jackedin",
+      "command": "/full/absolute/path/to/jackedin",
       "args": [
         "mcp"
       ],

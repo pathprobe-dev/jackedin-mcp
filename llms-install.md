@@ -50,17 +50,22 @@ fc80968bc72e73d6e89d947abdb594400ea688f3e98d35a97deee221d7e93756  JackedIN_1.4.3
 c0b42341048e1d88052e5193a3a315a8c7db7dbbb9a737a6284839a7aa9d7645  jackedin-1.4.3-1.aarch64.rpm
 ```
 
-## 2. Enable the Local API (required before MCP works)
+## 2. Enable the Local API and accept the EULA (required before MCP works)
 
 `jackedin mcp` talks to JackedIN's local API on `127.0.0.1` (default port `47321`). The local API is **off by default**.
 
 1. Ask the user to open JackedIN, go to **Settings → API**, turn on the **Local API**, and copy the API token (or start `jackedin headless` with the local API enabled).
-2. Keep the JackedIN window open (or `jackedin headless` running) while the MCP client is in use.
-3. Optional: enable `automationApi` in Settings if you need `wait_for_output`, `scan_ports`, `ping_host`, `trace_host`, or `read_events`.
+2. **Accept the EULA before the first MCP tool call:** run `jackedin eula accept` (or `jackedin-cli eula accept` on headless Linux). If the EULA has not been accepted, MCP tool calls fail with `eula_not_accepted`. Check with `jackedin eula`.
+3. Keep the JackedIN window open (or `jackedin headless` running) while the MCP client is in use.
+4. Optional: enable `automationApi` in Settings if you need `wait_for_output`, `scan_ports`, `ping_host`, `trace_host`, or `read_events`.
 
 ## 3. Configure your MCP client
 
-If JackedIN was installed via `.deb` or `.rpm`, `jackedin` is on `PATH`. For portable archives, replace `"jackedin"` with the full path to `jackedin` (or `jackedin-cli` on headless Linux). On Windows, if `"jackedin"` does not start cleanly, use the full path to `jackedin.com` (not `jackedin.exe`), using forward slashes or doubled backslashes in JSON.
+**Use a full absolute path in `"command"`.** MCP clients often do not inherit your shell `PATH`. Either put the full absolute path to the binary in `"command"` (for example `/opt/jackedin/jackedin`), or add the binary's directory to the `PATH` the client sees. A bare `"command": "jackedin"` fails when the binary is not on that `PATH`, which is the normal case after unpacking a portable archive. The `.deb` and `.rpm` packages install the command system-wide, but still confirm it resolves before relying on the bare name.
+
+**Headless Linux:** if the system has no WebKit/GTK desktop libraries, the main `jackedin` binary cannot start. Use `jackedin-cli`: set `"command"` to the full absolute path of `jackedin-cli` and `"args": ["mcp"]`, and run `jackedin-cli eula accept` first.
+
+**Windows:** use the full path to `jackedin.com` (not `jackedin.exe`), with forward slashes or doubled backslashes in JSON, for example `"C:/Program Files/JackedIN/jackedin.com"`.
 
 ### Cline (`cline_mcp_settings.json`)
 
@@ -71,7 +76,7 @@ If JackedIN was installed via `.deb` or `.rpm`, `jackedin` is on `PATH`. For por
 {
   "mcpServers": {
     "jackedin": {
-      "command": "jackedin",
+      "command": "/full/absolute/path/to/jackedin",
       "args": ["mcp"],
       "env": {
         "JACKEDIN_API_TOKEN": "paste-the-token-from-settings",
@@ -89,7 +94,7 @@ If JackedIN was installed via `.deb` or `.rpm`, `jackedin` is on `PATH`. For por
 {
   "mcpServers": {
     "jackedin": {
-      "command": "jackedin",
+      "command": "/full/absolute/path/to/jackedin",
       "args": ["mcp"],
       "env": {
         "JACKEDIN_API_TOKEN": "paste-the-token-from-settings",
@@ -107,7 +112,7 @@ If JackedIN was installed via `.deb` or `.rpm`, `jackedin` is on `PATH`. For por
   "servers": {
     "jackedin": {
       "type": "stdio",
-      "command": "jackedin",
+      "command": "/full/absolute/path/to/jackedin",
       "args": ["mcp"],
       "env": {
         "JACKEDIN_API_TOKEN": "paste-the-token-from-settings",
@@ -122,7 +127,7 @@ If JackedIN was installed via `.deb` or `.rpm`, `jackedin` is on `PATH`. For por
 
 1. Restart or start a new session in your MCP client so it loads the updated config.
 2. Call `list_sessions` with empty arguments `{}`.
-3. Expected result: a JSON array of open JackedIN sessions (empty `[]` if no tabs are open yet). If you get a connection error, confirm JackedIN (or `jackedin headless`) is running with the Local API enabled on port `47321` and that `JACKEDIN_API_TOKEN` matches Settings.
+3. Expected result: a JSON array of open JackedIN sessions (empty `[]` if no tabs are open yet). If you get `eula_not_accepted`, run `jackedin eula accept` (or `jackedin-cli eula accept`). If the server fails to start, check that `"command"` is the full absolute path (and `jackedin-cli` on headless Linux). If you get a connection error, confirm JackedIN (or `jackedin headless`) is running with the Local API enabled on port `47321` and that `JACKEDIN_API_TOKEN` matches Settings.
 
 ## 5. Safety & approval reminder
 

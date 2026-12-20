@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "jackedin": {
-      "command": "jackedin",
+      "command": "/full/absolute/path/to/jackedin",
       "args": [
         "mcp"
       ],

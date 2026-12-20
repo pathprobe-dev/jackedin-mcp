@@ -50,10 +50,16 @@ Verify every download against `SHA256SUMS`. See [llms-install.md](llms-install.m
 
 1. Install JackedIN v1.4.3 (72-hour full trial starts with no card and no sign-up).
 2. Turn on the **Local API** in JackedIN **Settings** (it is off by default, bound to `127.0.0.1`, default port `47321`) and copy the Bearer token.
-3. Leave the JackedIN window open, or run `jackedin headless` with the local API enabled.
-4. Add the MCP server to your client (ready-to-use files are in [examples/](examples/)).
+3. **Accept the EULA before the first MCP tool call.** Run `jackedin eula accept`, or `jackedin-cli eula accept` on a headless Linux system. If the EULA has not been accepted, MCP tool calls fail with `eula_not_accepted`.
+4. Leave the JackedIN window open, or run `jackedin headless` with the local API enabled.
+5. Add the MCP server to your client (ready-to-use files are in [examples/](examples/); see [examples/README.md](examples/README.md)).
 
-> **Windows note:** If your MCP client cannot start `"command": "jackedin"`, point `command` at `jackedin.com` (the console wrapper), not `jackedin.exe`. On Linux portable archives (`.tar.gz`), use the full path to `jackedin` or `jackedin-cli`.
+### Binary, PATH, and headless Linux
+
+- **Full path in client configs:** MCP clients often do not inherit your shell `PATH`. In every client config (`cline_mcp_settings.json`, Claude Desktop, Cursor, VS Code), either put the **full absolute path** to the binary in `"command"`, or make sure the binary's directory is on the `PATH` the client sees. A bare `"command": "jackedin"` fails when the binary is not on that `PATH`, which is normal after unpacking a portable archive.
+- **Headless Linux:** on a headless Linux system without WebKit/GTK desktop libraries, the main `jackedin` binary cannot start (it fails to load `libwebkit2gtk-4.1.so.0`). Use `jackedin-cli` instead: run `jackedin-cli eula accept`, and set `"command"` to the full absolute path of `jackedin-cli` with `"args": ["mcp"]`.
+- **Windows:** point `"command"` at the full path of `jackedin.com` (the console wrapper), not `jackedin.exe`.
+- **Linux portable archives (`.tar.gz`):** the extracted `jackedin` / `jackedin-cli` is not on `PATH`, so use its full absolute path.
 
 ### Claude Desktop (`claude_desktop_config.json`) & Cursor (`.cursor/mcp.json` / `~/.cursor/mcp.json`)
 
@@ -61,7 +67,7 @@ Verify every download against `SHA256SUMS`. See [llms-install.md](llms-install.m
 {
   "mcpServers": {
     "jackedin": {
-      "command": "jackedin",
+      "command": "/full/absolute/path/to/jackedin",
       "args": ["mcp"],
       "env": {
         "JACKEDIN_API_TOKEN": "paste-the-token-from-settings",
@@ -79,7 +85,7 @@ Verify every download against `SHA256SUMS`. See [llms-install.md](llms-install.m
   "servers": {
     "jackedin": {
       "type": "stdio",
-      "command": "jackedin",
+      "command": "/full/absolute/path/to/jackedin",
       "args": ["mcp"],
       "env": {
         "JACKEDIN_API_TOKEN": "paste-the-token-from-settings",
@@ -96,7 +102,7 @@ Verify every download against `SHA256SUMS`. See [llms-install.md](llms-install.m
 {
   "mcpServers": {
     "jackedin": {
-      "command": "jackedin",
+      "command": "/full/absolute/path/to/jackedin",
       "args": ["mcp"],
       "env": {
         "JACKEDIN_API_TOKEN": "paste-the-token-from-settings",
