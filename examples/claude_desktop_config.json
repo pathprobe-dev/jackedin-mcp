@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "jackedin": {
+      "command": "jackedin",
+      "args": [
+        "mcp"
+      ],
+      "env": {
+        "JACKEDIN_API_TOKEN": "paste-the-token-from-settings",
+        "JACKEDIN_API_PORT": "47321"
+      }
+    }
+  }
+}
