@@ -2,11 +2,11 @@
 
 > Prompt-aware SSH, Telnet and serial console terminal for Windows, Linux and Raspberry Pi, with a built-in local stdio MCP server for AI agents. Free 72-hour trial (every feature unlocked, no card), then $19 USD one-time (1 license = 1 computer).
 
-**This repository has documentation and config examples only. JackedIN is commercial, closed-source software; no source code is published here.** Download JackedIN v1.4.3 from https://getpathprobe.com/jackedin/#download or the direct links below.
+**This repository has documentation and config examples only. JackedIN is commercial, closed-source software; no source code is published here.** Download JackedIN v1.5.0 from https://getpathprobe.com/jackedin/#download or the direct links below.
 
 <p align="center"><img src="assets/jackedin-logo-400.png" alt="JackedIN logo" width="160"></p>
 
-This README describes JackedIN **1.4.3** and aligns with https://getpathprobe.com/jackedin/ai-agents/ and https://getpathprobe.com/.well-known/mcp.json.
+This README describes JackedIN **1.5.0** and aligns with https://getpathprobe.com/jackedin/ai-agents/ and https://getpathprobe.com/.well-known/mcp.json.
 
 - Product page: https://getpathprobe.com/jackedin/
 - AI agent setup guide: https://getpathprobe.com/jackedin/ai-agents/
@@ -22,7 +22,13 @@ JackedIN is an SSH, Telnet and serial console terminal built for working on rout
 
 JackedIN waits until the device prompt returns, pages through `--More--` and `---(more)---` markers, and returns the complete output as structured JSON. Built-in vendor profiles cover Cisco IOS/NX-OS, Junos, Arista, Nokia, MikroTik and more.
 
-Highlights in **1.4.3**:
+Highlights in **1.5.0**:
+- **Persistent & one-shot connection modes** with configurable idle timeout.
+- **ToolTweak-enriched 17-tool MCP server** with descriptions, annotations, `outputSchema`, and custom SSH `port` support.
+- **Prod/lab device tagging, two-person change control, per-session scoping, and `jackedin audit export`** (`jsonl`, `csv`, human).
+- **Dropbear SSH compatibility** (`--ignore-shell-refusal`), **native TL1** (`--protocol tl1`), **custom SSH ports everywhere** (`plink -P`), and privacy hardening.
+
+Also carried forward from 1.4.x:
 
 - **Built-in local stdio MCP server (`jackedin mcp`):** connects to JackedIN's localhost API on `127.0.0.1` only. No hosted endpoint, no cloud relay.
 - **Prompt-aware execution:** waits for the device prompt between commands, handles pagers, supports pacing (`lineDelayMs`, `charDelayMs`, `waitForEcho`) for slow serial consoles.
@@ -30,25 +36,28 @@ Highlights in **1.4.3**:
 - **Human approval in MCP and local API sessions:** read-only show-type commands run freely; config-changing commands wait for a person to approve them.
 - **Cross-platform:** Windows 10/11 x64 (Azure Trusted Signed), Ubuntu/Debian/Mint x86_64 and arm64, RPM x86_64 and aarch64, and Raspberry Pi OS 64-bit. No macOS build yet.
 
-## Downloads (v1.4.3)
+## Downloads (v1.5.0)
 
 Verify every download against `SHA256SUMS`. See [llms-install.md](llms-install.md) for checksum commands.
 
 | Platform | Direct download |
 |---|---|
-| Windows 10/11 x64 (installer) | https://downloads.getpathprobe.com/jackedin/v1.4.3/JackedIN_1.4.3_x64-setup.exe |
-| Windows 10/11 x64 (portable zip) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin_1.4.3_windows_x64.zip |
-| Ubuntu / Debian / Linux Mint (x86_64 .deb) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin_1.4.3_amd64.deb |
-| Linux x86_64 (portable .tar.gz) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin-1.4.3-linux-x86_64.tar.gz |
-| Linux x86_64 (.rpm) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin-1.4.3-1.x86_64.rpm |
-| Raspberry Pi OS 64-bit / Linux arm64 (.deb) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin_1.4.3_arm64.deb |
-| Raspberry Pi OS 64-bit / Linux arm64 (portable .tar.gz) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin-1.4.3-linux-arm64.tar.gz |
-| Linux aarch64 (.rpm) | https://downloads.getpathprobe.com/jackedin/v1.4.3/jackedin-1.4.3-1.aarch64.rpm |
-| Checksums (`SHA256SUMS`) | https://downloads.getpathprobe.com/jackedin/v1.4.3/SHA256SUMS |
+| Windows 10/11 x64 (installer) | https://downloads.getpathprobe.com/jackedin/v1.5.0/JackedIN_1.5.0_x64-setup.exe |
+| Windows 10/11 x64 (portable zip) | https://downloads.getpathprobe.com/jackedin/v1.5.0/jackedin_1.5.0_windows_x64.zip |
+| Ubuntu / Debian / Linux Mint (x86_64 .deb) | https://downloads.getpathprobe.com/jackedin/v1.5.0/jackedin_1.5.0_amd64.deb |
+| Linux x86_64 (portable .tar.gz) | https://downloads.getpathprobe.com/jackedin/v1.5.0/jackedin-1.5.0-linux-x86_64.tar.gz |
+| Linux x86_64 (.rpm) | https://downloads.getpathprobe.com/jackedin/v1.5.0/jackedin-1.5.0-1.x86_64.rpm |
+| Raspberry Pi OS 64-bit / Linux arm64 (.deb) | https://downloads.getpathprobe.com/jackedin/v1.5.0/jackedin_1.5.0_arm64.deb |
+| Raspberry Pi OS 64-bit / Linux arm64 (portable .tar.gz) | https://downloads.getpathprobe.com/jackedin/v1.5.0/jackedin-1.5.0-linux-arm64.tar.gz |
+| Linux aarch64 (.rpm) | https://downloads.getpathprobe.com/jackedin/v1.5.0/jackedin-1.5.0-1.aarch64.rpm |
+| Checksums (`SHA256SUMS`) | https://downloads.getpathprobe.com/jackedin/v1.5.0/SHA256SUMS |
+| Minisign signature (`SHA256SUMS.minisig`) | https://downloads.getpathprobe.com/jackedin/v1.5.0/SHA256SUMS.minisig |
+| Verification guide (`VERIFY.md`) | https://downloads.getpathprobe.com/jackedin/v1.5.0/VERIFY.md |
+| Release notes (`RELEASE_NOTES.md`) | https://downloads.getpathprobe.com/jackedin/v1.5.0/RELEASE_NOTES.md |
 
 ## Quickstart
 
-1. Install JackedIN v1.4.3 (72-hour full trial starts with no card and no sign-up).
+1. Install JackedIN v1.5.0 (72-hour full trial starts with no card and no sign-up).
 2. Turn on the **Local API** in JackedIN **Settings** (it is off by default, bound to `127.0.0.1`, default port `47321`) and copy the Bearer token.
 3. **Accept the EULA before the first MCP tool call.** Run `jackedin eula accept`, or `jackedin-cli eula accept` on a headless Linux system. If the EULA has not been accepted, MCP tool calls fail with `eula_not_accepted`.
 4. Leave the JackedIN window open, or run `jackedin headless` with the local API enabled.
@@ -204,9 +213,9 @@ Do not commit or share a config file containing your real `JACKEDIN_API_TOKEN`.
 - **Return fields:** Streamed event entries from `/v1/events`.
 - **Example:** `{}`
 
-### Additional tools in v1.4.3 `tools/list`
+### Additional tools in v1.5.0 `tools/list`
 
-JackedIN 1.4.3 also exposes 5 specialized workflow tools alongside the 12 core tools above:
+JackedIN 1.5.0 also exposes 5 specialized workflow tools alongside the 12 core tools above:
 
 - **`show`** — Run one allowlisted `show` or `display` command on an open session (auto-allowable; returns `ExecReport`).
 - **`get`** — Run one allowlisted `get`, `file show`, or `file list` command on an open session (auto-allowable; returns `ExecReport`).
