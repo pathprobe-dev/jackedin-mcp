@@ -1,5 +1,7 @@
 # JackedIN: SSH, Telnet and serial terminal with a local MCP server (docs and config examples)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pathprobe-dev-jackedin-mcp-35b86c8f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pathprobe-dev-jackedin-mcp-35b86c8f)
+
 > Prompt-aware SSH, Telnet and serial console terminal for Windows, Linux and Raspberry Pi, with a built-in local stdio MCP server for AI agents. Free 72-hour trial (every feature unlocked, no card), then $19 USD one-time (1 license = 1 computer).
 
 **This repository has documentation and config examples only. JackedIN is commercial, closed-source software; no source code is published here.** Download JackedIN v1.5.0 from https://getpathprobe.com/jackedin/#download or the direct links below.
