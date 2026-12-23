@@ -125,6 +125,14 @@ Verify every download against `SHA256SUMS`. See [llms-install.md](llms-install.m
 
 Do not commit or share a config file containing your real `JACKEDIN_API_TOKEN`.
 
+### MCP bundles (.mcpb)
+
+For MCP clients and registries that install MCP Bundle (`.mcpb`) packages, JackedIN 1.5.0 is also published as one bundle per platform on the [v1.5.0 release](https://github.com/pathprobe-dev/jackedin-mcp/releases/tag/v1.5.0). Each bundle holds a `manifest.json`, the unmodified JackedIN 1.5.0 console binary for that platform (`jackedin.com` on Windows, `jackedin-cli` on Linux), and its `jackedin.integrity` file, which must stay next to the binary. No source code is included. Accept the EULA once (`jackedin.com eula accept` or `jackedin-cli eula accept`) before the first MCP tool call.
+
+- Windows 10/11 x64: https://github.com/pathprobe-dev/jackedin-mcp/releases/download/v1.5.0/jackedin-mcp-1.5.0-windows-amd64.mcpb (SHA-256 `5ceb66d3ac3b5bbb3ad5becf3bcd82c494fbc8a057b33563c147f157ac333840`)
+- Linux x86_64: https://github.com/pathprobe-dev/jackedin-mcp/releases/download/v1.5.0/jackedin-mcp-1.5.0-linux-amd64.mcpb (SHA-256 `4358aaa98845845f0f30db462bf8dffe6adb1435c84b25e127b559984b2cfdc7`)
+- Linux arm64 / Raspberry Pi OS 64-bit: https://github.com/pathprobe-dev/jackedin-mcp/releases/download/v1.5.0/jackedin-mcp-1.5.0-linux-arm64.mcpb (SHA-256 `4b6250e0ccc1ed357e0e69d01f4b2f699acd15c85f84e349628fd390f98b882c`)
+
 ## MCP Tools (Core 12)
 
 `jackedin mcp` exposes 12 core tools documented in `mcp.json`. Tools marked **Requires `automationApi`** need the automation API toggle enabled in Settings; the others work with the local API token alone.
